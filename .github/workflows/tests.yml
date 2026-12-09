@@ -29,12 +29,6 @@ jobs:
             requirements.txt
             requirements-dev.txt
 
-      - name: Install PortAudio
-        # sounddevice loads libportaudio at import time; mypy follows imports
-        # but never executes them, yet keeping the environment identical to
-        # the test job avoids "works in one job only" surprises.
-        run: sudo apt-get update && sudo apt-get install -y libportaudio2
-
       - name: Install dev dependencies
         run: pip install -r requirements-dev.txt
 
@@ -71,12 +65,6 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             requirements-dev.txt
-
-      - name: Install PortAudio
-        if: runner.os == 'Linux'
-        # sounddevice loads libportaudio at import time; pipeline.py (and so
-        # the chat_web tests) import it even though no audio device is used.
-        run: sudo apt-get update && sudo apt-get install -y libportaudio2
 
       - name: Install dev dependencies
         # Deliberately requirements-dev.txt, not requirements-gpu.txt --
