@@ -37,7 +37,6 @@ if TYPE_CHECKING:
 
 import numpy as np
 import requests
-import sounddevice as sd
 import soundfile as sf
 import webrtcvad
 
@@ -139,6 +138,8 @@ def capture_audio(max_seconds: float = MAX_RECORD_SECONDS) -> np.ndarray | None:
 
     Returns float32 mono audio at SAMPLE_RATE, or None if nothing was said.
     """
+    import sounddevice as sd
+
     vad = webrtcvad.Vad(VAD_AGGRESSIVENESS)
     frame_q: queue.Queue[bytes] = queue.Queue()
 
@@ -637,6 +638,8 @@ def synthesize_speech(
 
 
 def play_audio(path: str) -> None:
+    import sounddevice as sd
+
     data, sr = sf.read(path, dtype="float32")
     sd.play(data, sr)
     sd.wait()

@@ -20,10 +20,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# libportaudio2: sounddevice loads it at import time even though no audio
-# device is used. libsndfile1: soundfile backend.
+# libsndfile1 provides the soundfile backend. The browser supplies the audio devices.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libportaudio2 libsndfile1 curl \
+    && apt-get install -y --no-install-recommends libsndfile1 curl \
     && rm -rf /var/lib/apt/lists/*
 
 RUN useradd --create-home --uid 1000 app
